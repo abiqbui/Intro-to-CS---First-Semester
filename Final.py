@@ -3,82 +3,8 @@
 # Project Name: My Book Diary
 # Time Spent: 
 
-class Book():
-
-    def __init__(self, title, author, genre, pages):
-        self.title = title
-        self.author = author
-        self.genre = genre
-        self.pages = pages
-
-    def get_title(self):
-        return self.title
-    
-    def get_author(self):
-        return self.author
-    
-    def get_genre(self):
-        return self.genre
-    
-    def get_pages(self):
-        return self.pages
-
-class Read(Book):
-
-    def __init__(self, title, author, genre, pages, rating):
-        Book.__init__(self, title, author, genre, pages)
-        self.rating = rating
-    
-    def get_rating(self):
-        return self.rating
-
-class Unread(Book):
-
-    def __init__(self, title, author, genre, pages, who):
-        Book.__init__(self, title, author, genre, pages)
-        self.who = who
-    
-    def get_who(self):
-        return self.who
-
-
-
-
 
 import csv 
-
-def make_book_file(): # make file and establish the order of details
-    # make csv file (append mode so the line we write in isn't deleted)
-    f = open("book.csv", "a", newline="")
-    # establishes the order of details: order the details will be input, saved, and displayed
-    tup1 = ("Title", "Author", "Genre(s)", "Page #", "Rating(_/5)")
-    # writes the tuple with the order of details into the csv file
-    writer = csv.writer(f)
-    writer.writerow(tup1)
-    # close the file
-    f.close
-
-def make_unread_file(): # make file and establish the order of details
-    # make csv file (append mode so the line we write in isn't deleted)
-    f = open("unread.csv", "a", newline="")
-    # establishes the order of details: order the details will be input, saved, and displayed
-    tup1 = ("Title", "Author", "Genre(s)", "Page #", "Rating(_/5)")
-    # writes the tuple with the order of details into the csv file
-    writer = csv.writer(f)
-    writer.writerow(tup1)
-    # close the file
-    f.close
-
-def make_read_file(): # make file and establish the order of details
-    # make csv file (append mode so the line we write in isn't deleted)
-    f = open("read.csv", "a", newline="")
-    # establishes the order of details: order the details will be input, saved, and displayed
-    tup1 = ("Title", "Author", "Genre(s)", "Page #", "Rating(_/5)")
-    # writes the tuple with the order of details into the csv file
-    writer = csv.writer(f)
-    writer.writerow(tup1)
-    # close the file
-    f.close
 
 
 def read_book(): # input all the values for your book (ie. title, author, ect) and add to file
@@ -88,15 +14,17 @@ def read_book(): # input all the values for your book (ie. title, author, ect) a
     genre = input('Genre: ')
     pages = input('Page Count: ')
     rating = input('Rating(_/5): ')
+    notes = input('Final notes: ')
     # open file to add your inputs (append mode so it saves)
     f = open("read.csv", "a", newline="")
     # establishes what order the inputs are supposed to be in
-    book_details = Read(title, author, genre, pages, rating)
+    book_details = (title, author, genre, pages, rating, notes)
     # writes your inputs into the file
     writer = csv.writer(f)
     writer.writerow(book_details)
     # close file
     f.close
+    more_books()
 
 def unread_book(): # input all the values for your book (ie. title, author, ect) and add to file
     # define all the variables and get user input (all of your book details)
@@ -104,16 +32,18 @@ def unread_book(): # input all the values for your book (ie. title, author, ect)
     author = input('Author: ')
     genre = input('Genre: ')
     pages = input('Page Count: ')
-    rec = input('Recommended by: ')
+    why = input('Why to Read: ')
+    who = input('Recommended by: ')
     # open file to add your inputs (append mode so it saves)
     f = open("unread.csv", "a", newline="")
     # establishes what order the inputs are supposed to be in
-    book_details = Unread(title, author, genre, pages, rec)
+    book_details = (title, author, genre, pages, why, who)
     # writes your inputs into the file
     writer = csv.writer(f)
     writer.writerow(book_details)
     # close file
     f.close
+    more_books()
 
 def archive(): # open file and read the file
     # get user input: do they want to read the file or not?
@@ -133,7 +63,7 @@ def archive(): # open file and read the file
                     print(data_read)
             more_books()
         if which_arc == "R":
-            with open("unread.csv", "r", newline="") as f:
+            with open("read.csv", "r", newline="") as f:
                 reader = csv.reader(f)
                 # moves to the first line to read
                 f.seek(0)
